@@ -1,2 +1,5 @@
 # built BIOS images: contain Konami and Sony code
 /roms/
+
+# original BIOS dumps
+/Source/
