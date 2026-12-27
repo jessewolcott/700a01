@@ -1,6 +1,6 @@
 # 700A01 function map
 
-`Source/700a01.bin`, 512 KiB, CRC32 `11812ef8`, SHA-1 `e1284add4aaddd5337bd7f4e27614460d52b5b48`.
+Stock 700A01 BIOS (not included in this repo), 512 KiB, CRC32 `11812ef8`, SHA-1 `e1284add4aaddd5337bd7f4e27614460d52b5b48`.
 
 Names come from static analysis. 945 entries, all named. Names are descriptive, not original symbols; Sony library names (libgpu, libspu, libetc, MDEC) were matched by behaviour and embedded strings. A0/B0/C0 names follow the publicly documented PS1 BIOS call numbers. Entries marked `[unused]` have no direct call path from the EXE entry point; an indirect call is possible but none was found.
 
@@ -15,7 +15,7 @@ Names come from static analysis. 945 entries, all named. Names are descriptive, 
 | 40800-517FF | 803C0000 (copied) | Konami self-test and boot loader |
 | 7FFFC | - | Checksum: 32-bit sum of all preceding words (F9441DB9, valid) |
 
-Large gaps between these are FF-filled.
+Large gaps between these are FF-filled. For a walkthrough of what these functions do at power-on, see [docs/how-it-boots.md](docs/how-it-boots.md).
 
 Conventions: `_stub` jumps to a numbered BIOS call; `_part` is an inner fragment that function detection split off; `_2`, `_3` are repeats of a name in the same module; "Uncertain" means the purpose is a guess.
 
